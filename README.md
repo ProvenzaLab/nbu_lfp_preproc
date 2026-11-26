@@ -6,11 +6,11 @@ Rebuild the seven selected TRBD001 figures, the CSV data behind them, and the vi
 .venv/bin/python run_pipeline.py --jobs 2
 ```
 
-All publication outputs go to **`clean/analysis_results/figures/`**. Every figure has both a PDF and a PNG. The original scripts, data, outputs, workbook, and other participant folders are preserved in **`pre/`**. `pre/archive_manifest.json` records their original and archived locations. Git metadata, the Python environment, and project configuration remain at the repository root.
+All publication outputs go to **`src/analysis_results/figures/`**. Every figure has both a PDF and a PNG. The original scripts, data, outputs, workbook, and other participant folders are preserved in **`pre/`**. `pre/archive_manifest.json` records their original and archived locations. Git metadata, the Python environment, and project configuration remain at the repository root.
 
 ## Pipeline stages
 
-| Script in `clean/pipeline/` | Purpose |
+| Script in `src/pipeline/` | Purpose |
 | --- | --- |
 | `compute_lfp_spectra.py` | Compute 10-second Welch spectra from cleaned LFP Parquet data |
 | `group_visit_spectra.py` | Select channels by the original preference order and group recordings by visit and hemisphere |

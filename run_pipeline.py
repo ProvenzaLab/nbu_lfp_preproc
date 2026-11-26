@@ -10,7 +10,7 @@ sys.dont_write_bytecode = True
 import time
 
 ROOT = Path(__file__).resolve().parent
-SCRIPTS = ROOT / 'clean/pipeline'
+SCRIPTS = ROOT / 'src/pipeline'
 sys.path.insert(0, str(SCRIPTS))
 from config import FIGURES, FEATURES, PUBLICATION, STIMULATION, WORK, WORKBOOK, NBU_ROOT
 from workbook_reference import export_references
