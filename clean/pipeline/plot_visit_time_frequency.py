@@ -10,6 +10,7 @@ import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from config import VISIT_SPECTRA, PUBLICATION, OURA, SLEEP_ONSET
 
 
 LOCAL_TZ = "America/Chicago"
@@ -312,21 +313,36 @@ def _plot_side(side: str, visits, oura_scores, sleep_intervals, output_dir: Path
     output_dir.mkdir(parents=True, exist_ok=True)
     output_path = output_dir / f"all_visits_side_by_side_{side}_daytime_only_fullspec.png"
     fig.savefig(output_path, dpi=200)
+    fig.savefig(output_path.with_suffix(".pdf"))
     plt.close(fig)
     return output_path
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Create one all-visits daytime plot per side.")
-    parser.add_argument("--input-dir", type=Path, default=Path("clean/nbu_concat_single_channel_TRBD001"))
-    parser.add_argument("--output-dir", type=Path, default=Path("clean/plots2"))
-    parser.add_argument("--oura", type=Path, default=Path("oura_scores.pkl"))
-    parser.add_argument("--sleep-onset", type=Path, default=Path("trbd001_nbu_sleep_onset.pkl"))
+    parser.add_argument("--input-dir", type=Path, default=VISIT_SPECTRA)
+    parser.add_argument("--output-dir", type=Path, default=PUBLICATION)
+    parser.add_argument("--oura", type=Path, default=OURA)
+    parser.add_argument("--sleep-onset", type=Path, default=SLEEP_ONSET)
     args = parser.parse_args()
 
     visits = _read_visit_data(args.input_dir)
     oura_scores = _load_oura_scores(args.oura)
     sleep_intervals = _sleep_intervals(args.sleep_onset)
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    for side in ("LEFT", "RIGHT"):
+        frames = []
+        for (visit_side, number), payload in sorted(visits.items()):
+            if visit_side != side:
+                continue
+            frame = payload["spectra"].copy()
+            frame.index.name = "datetime"
+            frame = frame.reset_index()
+            frame.insert(0, "visit", number)
+            frames.append(frame)
+        pd.concat(frames, ignore_index=True).to_csv(
+            args.output_dir / f"visit_time_frequency_{side.lower()}.csv", index=False,
+            float_format="%.12g")
     outputs = [
         _plot_side(side, visits, oura_scores, sleep_intervals, args.output_dir)
         for side in ("LEFT", "RIGHT")

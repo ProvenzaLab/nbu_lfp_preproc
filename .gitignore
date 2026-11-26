@@ -1,16 +1,16 @@
 **/__pycache__/**
-plots/
 *.ipynb
 *.bat
-*.csv
-*.png
 nbu_concat_single_channel/*
 nbu_concat/*
 *.pkl
-*.pdf
 *.out
 *.log
 logs/*
 
 *.parq
 *.pptx
+*.pdf
+*.png
+*.csv
+pre/

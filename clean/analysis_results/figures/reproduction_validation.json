@@ -1,0 +1,95 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "check": "recomputed_channel_spectra",
+      "passed": true,
+      "detail": "17 complete channel PSD tables match historical source spectra"
+    },
+    {
+      "check": "grouped_visit_spectra",
+      "passed": true,
+      "detail": "12 grouped spectra tables match"
+    },
+    {
+      "check": "daytime_specparam_10s_features.csv",
+      "passed": true,
+      "detail": "21656 rows match"
+    },
+    {
+      "check": "daytime_specparam_features.csv",
+      "passed": true,
+      "detail": "12 rows match"
+    },
+    {
+      "check": "workbook_supplementary_table_4",
+      "passed": true,
+      "detail": "All 54 rows / 594 cells match SupplementaryTable4 (visit labels normalized)"
+    },
+    {
+      "check": "nbu_stimulation_settings",
+      "passed": true,
+      "detail": "PNG is pixel-identical; PDF exists; image 1296 \u00d7 864"
+    },
+    {
+      "check": "daytime_psd_left",
+      "passed": true,
+      "detail": "PNG is pixel-identical; PDF exists; image 1900 \u00d7 1200"
+    },
+    {
+      "check": "daytime_psd_right",
+      "passed": true,
+      "detail": "PNG is pixel-identical; PDF exists; image 1900 \u00d7 1200"
+    },
+    {
+      "check": "daytime_neural_features_by_visit_5min",
+      "passed": true,
+      "detail": "PNG is pixel-identical; PDF exists; image 1426 \u00d7 1373"
+    },
+    {
+      "check": "visit_time_frequency_left",
+      "passed": true,
+      "detail": "PNG is pixel-identical; PDF exists; image 4600 \u00d7 2000"
+    },
+    {
+      "check": "visit_time_frequency_right",
+      "passed": true,
+      "detail": "PNG is pixel-identical; PDF exists; image 4600 \u00d7 2000"
+    },
+    {
+      "check": "right_neural_features_by_stimulation_dose",
+      "passed": true,
+      "detail": "PNG is pixel-identical; PDF exists; image 2550 \u00d7 1560"
+    },
+    {
+      "check": "within_visit_stimulation_statistics",
+      "passed": true,
+      "detail": "All four dose-group data/statistics tables match"
+    },
+    {
+      "check": "supplementary_psd_statistics",
+      "passed": true,
+      "detail": "PSD bands and aperiodic-parameter supplementary CSV matches"
+    },
+    {
+      "check": "stimulation_duration_tables",
+      "passed": true,
+      "detail": "All five stimulation-setting duration tables match"
+    },
+    {
+      "check": "archive",
+      "passed": true,
+      "detail": "93 archived entries preserved"
+    },
+    {
+      "check": "publication_csv_exports",
+      "passed": true,
+      "detail": "All plotted-data CSVs, figure manifest, and seven workbook reference exports exist"
+    }
+  ],
+  "workbook_scope": "Table 4 recomputed. Tables 2, 3, 5, 6, 7, 8 exported verbatim as references; their upstream clinical/speech/spindle analyses are outside this LFP pipeline.",
+  "stimulation_display_assumption": "For the stimulation-settings figure only, first recorded ON settings at June 4 22:56 are extended backward to first logged therapy ON at 12:19:06 CDT, per user instruction. Intermediate ON/OFF toggles are not displayed. Dose statistics retain measured setting coverage.",
+  "units": "Legacy band-power feature labels [dB] are retained for figure/workbook reproduction; computation is a sum of linear aperiodic-subtracted power. PSD curves use log10 power.",
+  "dose_annotations": "Uncorrected permutation p-values, matching the supplied dose figure. Both p-values and BH q-values are retained in the dose statistics CSV.",
+  "baseline": "Day -1 (labeled day 0 by the legacy plotting code); comparisons and original labels retained for numerical/visual reproduction."
+}

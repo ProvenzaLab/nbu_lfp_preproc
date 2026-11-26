@@ -1,0 +1,69 @@
+{
+  "start_stage": "spectra",
+  "commands": [
+    {
+      "script": "compute_lfp_spectra.py",
+      "seconds": 0.9,
+      "returncode": 0
+    },
+    {
+      "script": "group_visit_spectra.py",
+      "seconds": 44.3,
+      "returncode": 0
+    },
+    {
+      "script": "fit_daytime_spectral_features.py",
+      "seconds": 32.33,
+      "returncode": 0
+    },
+    {
+      "script": "extract_stimulation_settings.py",
+      "seconds": 507.17,
+      "returncode": 0
+    },
+    {
+      "script": "plot_daytime_psd_and_features.py",
+      "seconds": 20.77,
+      "returncode": 0
+    },
+    {
+      "script": "plot_visit_time_frequency.py",
+      "seconds": 479.63,
+      "returncode": 0
+    },
+    {
+      "script": "plot_stimulation_settings.py",
+      "seconds": 1.9,
+      "returncode": 0
+    },
+    {
+      "script": "analyze_within_visit_stimulation.py",
+      "seconds": 2.95,
+      "returncode": 0
+    },
+    {
+      "script": "export_visit_feature_statistics.py",
+      "seconds": 1.66,
+      "returncode": 0
+    },
+    {
+      "script": "export_psd_band_statistics.py",
+      "seconds": 24.11,
+      "returncode": 0
+    }
+  ],
+  "jobs": 2,
+  "resumed_stages": [
+    "validate"
+  ],
+  "package_versions": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "scipy": "1.17.1",
+    "specparam": "2.0.0rc7",
+    "statsmodels": "0.15.0",
+    "matplotlib": "3.10.9"
+  },
+  "source_root": "/scratch/timonmerk/nbu_lfp_preproc",
+  "source_data_root": "/mnt/projectworlds/TRBD-53761/TRBD001/NBU"
+}

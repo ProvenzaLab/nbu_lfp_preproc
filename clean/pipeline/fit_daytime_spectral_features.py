@@ -8,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from config import VISIT_SPECTRA, OURA, SLEEP_ONSET, MADRS, FEATURES
 import specparam
 from joblib import Parallel, delayed
 
@@ -317,11 +318,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description="Fit Specparam models to mean daytime PSDs for each visit and side."
     )
-    parser.add_argument("--input-dir", type=Path, default=Path("clean/nbu_concat_single_channel_TRBD001"))
-    parser.add_argument("--oura", type=Path, default=Path("oura_scores.pkl"))
-    parser.add_argument("--sleep-onset", type=Path, default=Path("trbd001_nbu_sleep_onset.pkl"))
-    parser.add_argument("--madrs", type=Path, default=Path("TRBD Programming Videos(TRBD001).csv"))
-    parser.add_argument("--output-dir", type=Path, default=Path("clean/analysis_results"))
+    parser.add_argument("--input-dir", type=Path, default=VISIT_SPECTRA)
+    parser.add_argument("--oura", type=Path, default=OURA)
+    parser.add_argument("--sleep-onset", type=Path, default=SLEEP_ONSET)
+    parser.add_argument("--madrs", type=Path, default=MADRS)
+    parser.add_argument("--output-dir", type=Path, default=FEATURES)
     parser.add_argument("--n-jobs", type=int, default=15, help="Parallel fit workers; use 1 for serial execution.")
     parser.add_argument(
         "--max-psds-per-visit",

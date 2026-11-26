@@ -9,9 +9,9 @@ import pandas as pd
 
 FILE_PREFIX = "spectra_highres_spectra_"
 FILE_GLOB = "*/LFP/clean/spectra_highres_spectra_*.pkl"
-BASE_DIR = Path("/mnt/projectworlds/TRBD-53761/TRBD001/NBU")  # TRBD001
-#/Volumes/projectworlds/TRBD-53761/TRBD001/NBU/2025-06-10_2025-06-11/LFP/clean/spectra_highres_spectra_ONE_THREE_LEFT.pkl
-OUTPUT_DIR = Path("clean/nbu_concat_single_channel_TRBD001")  # TRBD001
+from config import SOURCE_SPECTRA, VISIT_SPECTRA
+BASE_DIR = SOURCE_SPECTRA
+OUTPUT_DIR = VISIT_SPECTRA
 MAX_GAP_DAYS = 4
 PREFERRED_CONTACTS = ("ONE_THREE", "ZERO_TWO", "ZERO_THREE")
 VALID_SIDES = ("LEFT", "RIGHT")
@@ -317,18 +317,10 @@ def split_payload_by_timestamp(
 
 
 def main() -> None:
-    # open TRBD001_all_stim_params.parq
-    stim_params_df = pd.read_parquet("TRBD001_all_stim_params.parq")
-    # sort stim_params_df by "CT_times" in ascending order
-    stim_params_df = stim_params_df.sort_values(by="CT_times", ascending=True)
-    # get the first "CT_times" when right_suspend_amplitude is not 0 and not NaN
-    first_nonzero_ct_times = stim_params_df.query("right_suspend_amplitude != 0 and right_suspend_amplitude.notna()")["CT_times"].iloc[0]
-    print(f"First non-zero right_suspend_amplitude CT_times: {first_nonzero_ct_times}")
-    # 2025-06-04 22:56:14-05:00
     pkl_paths = sorted(BASE_DIR.glob(FILE_GLOB))
     if not pkl_paths:
         print(f"No files found with pattern {FILE_GLOB} under {BASE_DIR}")
-        return
+        raise FileNotFoundError(BASE_DIR)
 
     all_records = [parse_file_record(path) for path in pkl_paths]
 
